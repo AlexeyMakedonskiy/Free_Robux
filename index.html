@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бесплатные Робуксы!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6e48aa, #9d50bb);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 500px;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            color: #FFE500;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .timer {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFE500;
+            margin: 1.5rem 0;
+            text-shadow: 0 0 15px rgba(255, 229, 0, 0.5);
+        }
+
+        .robux-img {
+            width: 150px;
+            margin: 0 auto 1.5rem;
+            display: block;
+        }
+
+        .result-image {
+            max-width: 100%;
+            border-radius: 10px;
+            display: none;
+            margin-top: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .fullscreen-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 100;
+            display: none;
+            animation: zoomIn 0.5s forwards;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 101;
+            display: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #FFE500;
+            opacity: 0.8;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .btn {
+            background: #FFE500;
+            color: #6e48aa;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .pulse {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .warning {
+            font-size: 0.8rem;
+            margin-top: 2rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>БЕСПЛАТНЫЕ РОБУКСЫ!</h1>
+        <p>Получите 1000 бесплатных робуксов всего через</p>
+
+        <div class="timer" id="timer">30</div>
+
+        <svg class="robux-img" viewBox="0 0 24 24">
+            <path fill="#FFE500" d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8Z" />
+        </svg>
+
+        <p>Осталось совсем немного! Готовьтесь получить награду!</p>
+
+        <img src="https://cdn.gigi.click/data/upload/UID2428267_1648233085_57.jpg" class="result-image" id="resultImage">
+
+        <button class="btn" id="claimBtn" disabled>Получить робуксы</button>
+
+        <p class="warning">*Обратите внимание: Робуксы выдаются в течении 24-ёх часов*</p>
+    </div>
+
+    <!-- Полноэкранное изображение -->
+    <img src="https://images.steamusercontent.com/ugc/1622975509529861148/AE63D68F4580132BF776E9EA517A8B5DECC1FA8B/" class="fullscreen-image" id="fullscreenImage">
+    <button class="close-btn" id="closeBtn">×</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const timer = document.getElementById('timer');
+            const resultImage = document.getElementById('resultImage');
+            const claimBtn = document.getElementById('claimBtn');
+            const fullscreenImage = document.getElementById('fullscreenImage');
+            const closeBtn = document.getElementById('closeBtn');
+            let timeLeft = 30;
+
+            // Создаем конфетти
+            function createConfetti() {
+                const colors = ['#FFE500', '#6e48aa', '#9d50bb', '#FFFFFF'];
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (5 + Math.random() * 10) + 'px';
+                    confetti.style.height = (5 + Math.random() * 10) + 'px';
+                    confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+                    document.body.appendChild(confetti);
+
+                    // Удаляем конфетти после анимации
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }
+            }
+
+            // Запускаем таймер
+            const countdown = setInterval(() => {
+                timeLeft--;
+                timer.textContent = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    timer.textContent = '0';
+                    resultImage.style.display = 'block';
+                    claimBtn.disabled = false;
+                    claimBtn.classList.add('pulse');
+                    createConfetti();
+
+                    // Показываем полноэкранное изображение
+                    fullscreenImage.style.display = 'block';
+                    closeBtn.style.display = 'block';
+
+                    // Меняем текст кнопки
+                    claimBtn.textContent = 'Забрать робуксы!';
+                }
+            }, 1000);
+
+            // Обработчик для кнопки
+            claimBtn.addEventListener('click', function() {
+                alert('пососи яйца, лопух');
+                createConfetti();
+                this.disabled = true;
+                this.textContent = 'Ура';
+                this.classList.remove('pulse');
+            });
+
+            // Закрытие полноэкранного изображения
+            closeBtn.addEventListener('click', function() {
+                fullscreenImage.style.display = 'none';
+                this.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
